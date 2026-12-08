@@ -1,0 +1,180 @@
+{
+  "render": {
+    "description": "卡片渲染",
+    "type": "object",
+    "items": {
+      "mode": {
+        "description": "渲染方式",
+        "type": "string",
+        "default": "auto",
+        "options": [
+          "auto",
+          "html",
+          "pillow"
+        ],
+        "labels": [
+          "自动（优先玻璃卡片）",
+          "HTML 玻璃卡片",
+          "Pillow 兜底卡片"
+        ],
+        "hint": "auto 会先尝试 Chromium 截图，失败时自动退回 Pillow。没有安装 playwright 请选 Pillow。"
+      },
+      "theme": {
+        "description": "配色主题",
+        "type": "string",
+        "default": "auto",
+        "options": [
+          "auto",
+          "dark",
+          "light"
+        ],
+        "labels": [
+          "自动（按背景亮度）",
+          "深色",
+          "浅色"
+        ]
+      },
+      "background_file": {
+        "description": "背景图片（可上传多张）",
+        "type": "file",
+        "default": [],
+        "file_types": [
+          "jpg",
+          "jpeg",
+          "png",
+          "webp"
+        ],
+        "hint": "在插件配置页直接上传即可，图片会保存在 data/plugin_data/astrbot_plugin_azuresysinfo 下，不随插件更新丢失。上传多张时每张卡片随机用一张；留空使用内置极光壁纸。"
+      },
+      "background_position": {
+        "description": "背景取景位置",
+        "type": "string",
+        "default": "",
+        "hint": "竖图放进横版卡片时会被裁掉上下，用它决定保留哪一块。可填 center / 50% 20% / top 等 CSS object-position 值，留空为 center。"
+      },
+      "background_url": {
+        "description": "背景图直链",
+        "type": "string",
+        "default": "",
+        "hint": "没有上传图片时使用，支持 http(s) 链接。上传的图片优先级更高。"
+      }
+    }
+  },
+  "display": {
+    "description": "显示",
+    "type": "object",
+    "items": {
+      "image_output": {
+        "description": "以图片卡片输出",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后只发送纯文本报告。图片渲染失败时也会自动降级为文本。"
+      },
+      "image_format": {
+        "description": "图片格式",
+        "type": "string",
+        "default": "jpeg",
+        "options": [
+          "jpeg",
+          "png"
+        ],
+        "labels": [
+          "JPEG（体积小）",
+          "PNG（无损）"
+        ]
+      },
+      "jpeg_quality": {
+        "description": "JPEG 质量",
+        "type": "int",
+        "default": 92,
+        "slider": {
+          "min": 60,
+          "max": 100,
+          "step": 1
+        },
+        "hint": "仅 JPEG 生效，数值越高越清晰、体积越大。"
+      },
+      "accent_color": {
+        "description": "主题色",
+        "type": "string",
+        "default": "#63d8ff",
+        "hint": "小标题、徽记等强调色，十六进制，例如 #63d8ff。"
+      },
+      "font_path": {
+        "description": "自定义字体路径（Pillow 兜底用）",
+        "type": "string",
+        "default": "",
+        "hint": "仅 Pillow 兜底卡片使用；玻璃卡片走浏览器字体，不受此项影响。"
+      },
+      "show_processes": {
+        "description": "详细模式显示进程 Top",
+        "type": "bool",
+        "default": true,
+        "hint": "进程名可能暴露正在运行的程序，介意的话可以关闭。"
+      },
+      "show_ip": {
+        "description": "显示内网 IP",
+        "type": "bool",
+        "default": false,
+        "hint": "详细视图的「系统信息」里会显示主网卡 IPv4。"
+      }
+    }
+  },
+  "access": {
+    "description": "权限",
+    "type": "object",
+    "items": {
+      "admin_only": {
+        "description": "仅管理员可用",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后所有 /sysinfo 指令都只有 AstrBot 管理员能触发。"
+      },
+      "detail_admin_only": {
+        "description": "详细模式仅管理员",
+        "type": "bool",
+        "default": true,
+        "hint": "普通用户仍可用 /sysinfo 看概要，但不能看详细分区与进程。"
+      },
+      "allow_group": {
+        "description": "允许群聊使用",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "advanced": {
+    "description": "高级",
+    "type": "object",
+    "items": {
+      "cache_seconds": {
+        "description": "结果缓存秒数",
+        "type": "int",
+        "default": 3,
+        "slider": {
+          "min": 0,
+          "max": 30,
+          "step": 1
+        },
+        "hint": "同一时间内的重复查询直接复用结果，避免连续刷指令时反复采样。采样本身约需 0.4 秒。"
+      },
+      "history_points": {
+        "description": "趋势保留点数",
+        "type": "int",
+        "default": 30,
+        "slider": {
+          "min": 6,
+          "max": 120,
+          "step": 1
+        },
+        "hint": "卡片底部折线保留最近多少次采样（仅内存中，重启清空）。"
+      },
+      "llm_tool_enable": {
+        "description": "启用 LLM 工具",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后模型无法调用 get_system_status 查询服务器状态。"
+      }
+    }
+  }
+}

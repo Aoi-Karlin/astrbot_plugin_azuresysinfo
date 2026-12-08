@@ -1,0 +1,8 @@
+name: astrbot_plugin_azuresysinfo
+display_name: Azure 系统信息
+short_desc: 液态玻璃风格的服务器 CPU / 内存 / 磁盘 / 网络状态卡片
+desc: 用 psutil 采集宿主机指标，Playwright 驱动 Chromium 把 HTML 模板截成液态玻璃卡片（Pillow 卡片兜底）。支持简要/详细两种视图、深浅主题、自定义背景、纯文本兜底，并注册 LLM 工具供模型查询服务器状态。
+version: 1.1.0
+author: Azure
+repo: ""
+astrbot_version: ">=4.13.0"
